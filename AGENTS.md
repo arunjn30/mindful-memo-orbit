@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules (Arhata OS)
+- Notes live in browser localStorage keyed `arahata-notes-v1:<profile-id>`; no database. Why: the app must boot zero-key and offline for hackathon judges.
+- Only the default profile `tester-1` gets seed notes; new profiles start empty. Why: testers on one browser must not pollute each other.
+- The workspace is keyed by profile id so switching remounts and clears drafts, recordings, filters and speech. Why: strict per-profile state isolation; filters/tabs therefore stay in component state, not the URL.
+- AI sorting goes through `aiClassify` (src/lib/classify.functions.ts) and returns `{ok:false}` instead of throwing when the key is missing or the call fails; the client then uses `heuristicParse`. Why: on-device fallback must always work.
+- Theme is dark-only with tokens in src/styles.css (cosmic blue/red, bucket colours, `glass` utilities). Why: single JioStar-style brand look.
